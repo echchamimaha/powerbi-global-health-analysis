@@ -263,7 +263,7 @@ Le schéma des CSV est identique : **aucune modification** du modèle, du DAX ou
 
 <div align="center">
 
-**📬 Contact** · [LinkedIn](https://www.linkedin.com/in/maha-echchami-060990388/) ·  · echchamimaha2@gmail.com
+**📬 Contact** · [[LinkedIn](https://www.linkedin.com/in/maha-echchami-060990388/)](https://www.linkedin.com/in/maha-echchami-060990388/) ·  · echchamimaha2@gmail.com
 
 
 Licence MIT
