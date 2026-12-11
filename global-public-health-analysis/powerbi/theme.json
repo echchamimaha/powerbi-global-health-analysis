@@ -1,0 +1,19 @@
+{
+  "name": "Global Health",
+  "dataColors": ["#0F6E8C", "#E8833A", "#3BA776", "#8E5EA2", "#D64550", "#E0B000", "#5B7A99", "#9AA5B1"],
+  "background": "#FFFFFF", "foreground": "#1B2A3A", "tableAccent": "#0F6E8C",
+  "good": "#3BA776", "neutral": "#E0B000", "bad": "#D64550",
+  "maximum": "#0F6E8C", "center": "#E0B000", "minimum": "#D64550",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1B2A3A"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#6B7A8C"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0F6E8C"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+      "border": [{"show": true, "color": {"solid": {"color": "#E3E8EE"}}, "radius": 8}]
+    }},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F4F6F9"}}, "transparency": 0}]}}
+  }
+}

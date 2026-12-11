@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Public Health Analysis</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2a3a;--mut:#6b7a8c;--b:#e3e8ee;--c1:#0f6e8c;--c2:#e8833a;--g:#dfe6ee}
+@media(prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--tx:#e8eef4;--mut:#8fa0b2;--b:#27323f;--g:#2a3744}}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:linear-gradient(120deg,#0b4a63,#0f6e8c);color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--b)}
+.bar label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}select,input{font:inherit}
+select{padding:6px 10px;border:1px solid var(--b);border-radius:6px;background:var(--card);color:var(--tx)}
+.wrap{padding:20px 28px;max-width:1400px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:30px;font-weight:700;color:var(--c1)}.kpi .l{font-size:12px;color:var(--mut)}.kpi .d{font-size:12px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+h3{margin:0 0 8px;font-size:14px}svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+footer{font-size:11px;color:var(--mut);padding:10px 28px 24px;text-align:center}
+</style></head><body>
+<header><h1>Global Public Health Analysis</h1><p>Dépenses de santé &amp; indicateurs OMS · <span id="nc"></span> pays · <span id="np"></span></p></header>
+<div class="bar">
+<div><label>Région OMS</label><select id="reg"></select></div>
+<div><label>Année de début</label><select id="y0"></select></div>
+<div><label>Année de fin</label><select id="y1"></select></div>
+</div>
+<div class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card"><h3>Espérance de vie par région (moyenne)</h3><div id="c1"></div><div class="leg" id="l1"></div></div>
+<div class="card"><h3>Dépense de santé/hab. (USD, échelle log) vs espérance de vie — année de fin</h3><div id="c2"></div></div>
+<div class="card"><h3>Top 10 / Bottom 10 — espérance de vie (année de fin)</h3><div id="c3"></div></div>
+<div class="card"><h3>Couverture vaccinale moyenne (DTP3 &amp; rougeole, %)</h3><div id="c4"></div><div class="leg"><span><i style="background:var(--c1)"></i>DTP3</span><span><i style="background:var(--c2)"></i>Rougeole</span></div></div>
+<div class="card"><h3>Mortalité des moins de 5 ans (pour 1 000 naissances)</h3><div id="c5"></div><div class="leg" id="l5"></div></div>
+<div class="card"><h3>Dépense de santé (% du PIB) par région — année de fin</h3><div id="c6"></div></div>
+</div></div>
+<footer>⚠️ Données SIMULÉES à titre de démonstration — exécuter <code>scripts/fetch_real_data.py</code> pour les données officielles.</footer>
+<script>
+const D=__DATA__, I={c:0,r:1,y:2,sp:3,pg:4,le:5,am:6,u5:7,dt:8,me:9};
+const REG=["AFR","AMR","SEAR","EUR","EMR","WPR"],COL=["#e8833a","#0f6e8c","#8e5ea2","#3ba776","#d64550","#e0b000"];
+const N={AFR:"Afrique",AMR:"Amériques",SEAR:"Asie du Sud-Est",EUR:"Europe",EMR:"Méd. orientale",WPR:"Pacifique occ."};
+const $=id=>document.getElementById(id),yrs=[...new Set(D.map(r=>r[2]))].sort();
+$("reg").innerHTML='<option value="ALL">Toutes les régions</option>'+REG.map(r=>`<option value="${r}">${N[r]} (${r})</option>`).join("");
+$("y0").innerHTML=$("y1").innerHTML=yrs.map(y=>`<option>${y}</option>`).join("");$("y0").value=yrs[0];$("y1").value=yrs[yrs.length-1];
+const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+const f1=(x,n=1)=>x==null?"–":x.toLocaleString("fr-FR",{maximumFractionDigits:n,minimumFractionDigits:n});
+function svg(w,h,inner){return `<svg viewBox="0 0 ${w} ${h}">${inner}</svg>`}
+function line(series,cols,fmt=v=>f1(v,0)){const W=560,H=250,L=44,B=24,T=8,R=10;const ys=[...new Set(series.flatMap(s=>s.map(p=>p[0])))].sort();
+const v=series.flatMap(s=>s.map(p=>p[1])).filter(x=>x!=null);if(!v.length)return"<p>Aucune donnée</p>";let mn=Math.min(...v),mx=Math.max(...v),p=(mx-mn)*.1||1;mn-=p;mx+=p;
+const X=y=>ys.length<2?L+(W-L-R)/2:L+(y-ys[0])/(ys[ys.length-1]-ys[0])*(W-L-R),Y=x=>T+(1-(x-mn)/(mx-mn))*(H-T-B);let o="";
+for(let i=0;i<=4;i++){const x=mn+(mx-mn)*i/4;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(x)}" y2="${Y(x)}" stroke="var(--g)"/><text x="${L-6}" y="${Y(x)+4}" text-anchor="end">${fmt(x)}</text>`}
+ys.filter((_,i)=>i%Math.ceil(ys.length/8)==0).forEach(y=>o+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`);
+series.forEach((s,i)=>{const pts=s.filter(q=>q[1]!=null).map(q=>`${X(q[0])},${Y(q[1])}`).join(" ");o+=`<polyline fill="none" stroke="${cols[i]}" stroke-width="2.2" points="${pts}"/>`});return svg(W,H,o)}
+function render(){const rg=$("reg").value,a=+$("y0").value,b=+$("y1").value;if(a>b){$("y0").value=b;return render()}
+const sel=D.filter(r=>(rg=="ALL"||r[1]==rg)&&r[2]>=a&&r[2]<=b),end=sel.filter(r=>r[2]==b),st=sel.filter(r=>r[2]==a);
+$("nc").textContent=new Set(sel.map(r=>r[0])).size;$("np").textContent=a+"–"+b;
+const k=(l,i,u,d,inv)=>{const v=avg(end.map(r=>r[i])),v0=avg(st.map(r=>r[i])),dl=v!=null&&v0!=null?v-v0:null;const good=dl==null?0:(inv?dl<0:dl>0);
+return `<div class="card kpi"><div class="l">${l}</div><div class="v">${f1(v,d)}<span style="font-size:14px"> ${u}</span></div><div class="d" style="color:${good?"#3ba776":"#d64550"}">${dl==null?"":(dl>0?"▲ +":"▼ ")+f1(dl,d)+" depuis "+a}</div></div>`};
+$("kpis").innerHTML=k("Espérance de vie",5,"ans",1)+k("Dépense santé / hab.",3,"USD",0)+k("Dépense santé (% PIB)",4,"%",1)+k("Mortalité < 5 ans",7,"‰",1,1)+k("Vaccination DTP3",8,"%",0)+k("Vaccination rougeole",9,"%",0);
+const regs=rg=="ALL"?REG:[rg];
+const S=i=>regs.map(g=>yrs.filter(y=>y>=a&&y<=b).map(y=>[y,avg(sel.filter(r=>r[1]==g&&r[2]==y).map(r=>r[i]))]));
+const cc=regs.map(g=>COL[REG.indexOf(g)]),leg=regs.map((g,i)=>`<span><i style="background:${cc[i]}"></i>${N[g]}</span>`).join("");
+$("c1").innerHTML=line(S(5),cc);$("l1").innerHTML=leg;$("c5").innerHTML=line(S(7),cc);$("l5").innerHTML=leg;
+const ys=yrs.filter(y=>y>=a&&y<=b);$("c4").innerHTML=line([ys.map(y=>[y,avg(sel.filter(r=>r[2]==y).map(r=>r[8]))]),ys.map(y=>[y,avg(sel.filter(r=>r[2]==y).map(r=>r[9]))])],["#0f6e8c","#e8833a"]);
+// scatter
+{const W=560,H=270,L=44,B=28,T=8,R=10,p=end.filter(r=>r[3]&&r[5]);if(!p.length)$("c2").innerHTML="<p>Aucune donnée</p>";else{const lx=Math.log10,x0=lx(10),x1=lx(12000),y0=40,y1=88;const X=v=>L+(lx(v)-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);let o="";
+[40,50,60,70,80].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--g)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
+[10,100,1000,10000].forEach(v=>o+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle">$${v.toLocaleString("fr-FR")}</text>`);
+p.forEach(r=>o+=`<circle cx="${X(r[3])}" cy="${Y(r[5])}" r="4.5" fill="${COL[REG.indexOf(r[1])]}" fill-opacity=".72"><title>${r[0]} — ${f1(r[5])} ans · ${f1(r[3],0)} $/hab.</title></circle>`);$("c2").innerHTML=svg(W,H,o)}}
+// bars
+{const s=[...end].filter(r=>r[5]!=null).sort((x,y)=>y[5]-x[5]),n=Math.min(10,Math.floor(s.length/2)),it=[...s.slice(0,n),...s.slice(-n)];const W=560,rh=17,H=it.length*rh+8;let o="";
+it.forEach((r,i)=>{const w=(r[5]-40)/50*300;o+=`<text x="128" y="${i*rh+14}" text-anchor="end">${r[0].slice(0,20)}</text><rect x="134" y="${i*rh+4}" width="${w}" height="12" rx="2" fill="${i<n?"#0f6e8c":"#d64550"}"/><text x="${140+w}" y="${i*rh+14}">${f1(r[5])}</text>`});$("c3").innerHTML=svg(W,H,o)}
+// %GDP bars
+{const W=560,rh=28;let o="";regs.forEach((g,i)=>{const v=avg(end.filter(r=>r[1]==g).map(r=>r[4])),w=(v||0)/12*340;o+=`<text x="120" y="${i*rh+18}" text-anchor="end">${N[g]}</text><rect x="128" y="${i*rh+5}" width="${w}" height="18" rx="3" fill="${COL[REG.indexOf(g)]}"/><text x="${134+w}" y="${i*rh+18}">${f1(v)} %</text>`});$("c6").innerHTML=svg(W,regs.length*rh+6,o)}}
+["reg","y0","y1"].forEach(i=>$(i).addEventListener("change",render));render();
+</script></body></html>

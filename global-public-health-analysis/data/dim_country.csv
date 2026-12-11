@@ -1,0 +1,178 @@
+﻿CountryCode,Country,WHO_Region,Income_Group
+DZA,Algeria,AFR,Lower-middle income
+AGO,Angola,AFR,Low income
+BEN,Benin,AFR,Lower-middle income
+BWA,Botswana,AFR,Lower-middle income
+BFA,Burkina Faso,AFR,Low income
+BDI,Burundi,AFR,Low income
+CMR,Cameroon,AFR,Low income
+CPV,Cabo Verde,AFR,Low income
+CAF,Central African Republic,AFR,Low income
+TCD,Chad,AFR,Low income
+COM,Comoros,AFR,Lower-middle income
+COG,Congo,AFR,Lower-middle income
+CIV,Côte d'Ivoire,AFR,Low income
+COD,DR Congo,AFR,Low income
+GNQ,Equatorial Guinea,AFR,Lower-middle income
+ERI,Eritrea,AFR,Low income
+SWZ,Eswatini,AFR,Lower-middle income
+ETH,Ethiopia,AFR,Low income
+GAB,Gabon,AFR,Lower-middle income
+GMB,Gambia,AFR,Low income
+GHA,Ghana,AFR,Low income
+GIN,Guinea,AFR,Low income
+GNB,Guinea-Bissau,AFR,Lower-middle income
+KEN,Kenya,AFR,Low income
+LSO,Lesotho,AFR,Low income
+LBR,Liberia,AFR,Low income
+MDG,Madagascar,AFR,Low income
+MWI,Malawi,AFR,Low income
+MLI,Mali,AFR,Lower-middle income
+MRT,Mauritania,AFR,Lower-middle income
+MUS,Mauritius,AFR,Upper-middle income
+MOZ,Mozambique,AFR,Low income
+NAM,Namibia,AFR,Low income
+NER,Niger,AFR,Low income
+NGA,Nigeria,AFR,Lower-middle income
+RWA,Rwanda,AFR,Lower-middle income
+STP,Sao Tome and Principe,AFR,Low income
+SEN,Senegal,AFR,Low income
+SYC,Seychelles,AFR,Low income
+SLE,Sierra Leone,AFR,Low income
+ZAF,South Africa,AFR,Lower-middle income
+SSD,South Sudan,AFR,Low income
+TGO,Togo,AFR,Low income
+UGA,Uganda,AFR,Lower-middle income
+TZA,Tanzania,AFR,Low income
+ZMB,Zambia,AFR,Lower-middle income
+ZWE,Zimbabwe,AFR,Lower-middle income
+ARG,Argentina,AMR,Upper-middle income
+BHS,Bahamas,AMR,Upper-middle income
+BRB,Barbados,AMR,Upper-middle income
+BLZ,Belize,AMR,Upper-middle income
+BOL,Bolivia,AMR,Upper-middle income
+BRA,Brazil,AMR,Lower-middle income
+CAN,Canada,AMR,High income
+CHL,Chile,AMR,Lower-middle income
+COL,Colombia,AMR,Lower-middle income
+CRI,Costa Rica,AMR,Lower-middle income
+CUB,Cuba,AMR,High income
+DOM,Dominican Republic,AMR,Lower-middle income
+ECU,Ecuador,AMR,Upper-middle income
+SLV,El Salvador,AMR,Lower-middle income
+GTM,Guatemala,AMR,Lower-middle income
+GUY,Guyana,AMR,Upper-middle income
+HTI,Haiti,AMR,Upper-middle income
+HND,Honduras,AMR,Upper-middle income
+JAM,Jamaica,AMR,Upper-middle income
+MEX,Mexico,AMR,Lower-middle income
+NIC,Nicaragua,AMR,Lower-middle income
+PAN,Panama,AMR,Upper-middle income
+PRY,Paraguay,AMR,Upper-middle income
+PER,Peru,AMR,Lower-middle income
+SUR,Suriname,AMR,Lower-middle income
+TTO,Trinidad and Tobago,AMR,Lower-middle income
+USA,United States,AMR,High income
+URY,Uruguay,AMR,Upper-middle income
+VEN,Venezuela,AMR,Upper-middle income
+BGD,Bangladesh,SEAR,Lower-middle income
+BTN,Bhutan,SEAR,Lower-middle income
+IND,India,SEAR,Lower-middle income
+IDN,Indonesia,SEAR,Lower-middle income
+MDV,Maldives,SEAR,Lower-middle income
+MMR,Myanmar,SEAR,Lower-middle income
+NPL,Nepal,SEAR,Lower-middle income
+LKA,Sri Lanka,SEAR,Lower-middle income
+THA,Thailand,SEAR,Low income
+TLS,Timor-Leste,SEAR,Lower-middle income
+ALB,Albania,EUR,Upper-middle income
+ARM,Armenia,EUR,Upper-middle income
+AUT,Austria,EUR,High income
+AZE,Azerbaijan,EUR,High income
+BLR,Belarus,EUR,High income
+BEL,Belgium,EUR,High income
+BIH,Bosnia and Herzegovina,EUR,Upper-middle income
+BGR,Bulgaria,EUR,Upper-middle income
+HRV,Croatia,EUR,Lower-middle income
+CYP,Cyprus,EUR,Lower-middle income
+CZE,Czechia,EUR,Lower-middle income
+DNK,Denmark,EUR,High income
+EST,Estonia,EUR,High income
+FIN,Finland,EUR,High income
+FRA,France,EUR,High income
+GEO,Georgia,EUR,High income
+DEU,Germany,EUR,High income
+GRC,Greece,EUR,High income
+HUN,Hungary,EUR,Upper-middle income
+ISL,Iceland,EUR,High income
+IRL,Ireland,EUR,High income
+ISR,Israel,EUR,High income
+ITA,Italy,EUR,High income
+KAZ,Kazakhstan,EUR,Lower-middle income
+KGZ,Kyrgyzstan,EUR,High income
+LVA,Latvia,EUR,High income
+LTU,Lithuania,EUR,Upper-middle income
+LUX,Luxembourg,EUR,High income
+MLT,Malta,EUR,Upper-middle income
+MDA,Moldova,EUR,Upper-middle income
+MNE,Montenegro,EUR,High income
+NLD,Netherlands,EUR,High income
+MKD,North Macedonia,EUR,High income
+NOR,Norway,EUR,High income
+POL,Poland,EUR,Upper-middle income
+PRT,Portugal,EUR,High income
+ROU,Romania,EUR,High income
+RUS,Russia,EUR,High income
+SRB,Serbia,EUR,High income
+SVK,Slovakia,EUR,High income
+SVN,Slovenia,EUR,High income
+ESP,Spain,EUR,High income
+SWE,Sweden,EUR,High income
+CHE,Switzerland,EUR,High income
+TJK,Tajikistan,EUR,Upper-middle income
+TUR,Türkiye,EUR,Lower-middle income
+TKM,Turkmenistan,EUR,High income
+UKR,Ukraine,EUR,Upper-middle income
+GBR,United Kingdom,EUR,High income
+UZB,Uzbekistan,EUR,Upper-middle income
+AFG,Afghanistan,EMR,Lower-middle income
+BHR,Bahrain,EMR,Upper-middle income
+DJI,Djibouti,EMR,High income
+EGY,Egypt,EMR,High income
+IRN,Iran,EMR,Upper-middle income
+IRQ,Iraq,EMR,Lower-middle income
+JOR,Jordan,EMR,Low income
+KWT,Kuwait,EMR,High income
+LBN,Lebanon,EMR,Lower-middle income
+LBY,Libya,EMR,Lower-middle income
+MAR,Morocco,EMR,Lower-middle income
+OMN,Oman,EMR,Lower-middle income
+PAK,Pakistan,EMR,Upper-middle income
+QAT,Qatar,EMR,High income
+SAU,Saudi Arabia,EMR,High income
+SOM,Somalia,EMR,Low income
+SDN,Sudan,EMR,Low income
+SYR,Syria,EMR,Lower-middle income
+TUN,Tunisia,EMR,Lower-middle income
+ARE,United Arab Emirates,EMR,High income
+YEM,Yemen,EMR,Low income
+AUS,Australia,WPR,High income
+BRN,Brunei,WPR,High income
+KHM,Cambodia,WPR,Lower-middle income
+CHN,China,WPR,Lower-middle income
+FJI,Fiji,WPR,Lower-middle income
+JPN,Japan,WPR,High income
+KIR,Kiribati,WPR,Lower-middle income
+LAO,Laos,WPR,Upper-middle income
+MYS,Malaysia,WPR,Lower-middle income
+MNG,Mongolia,WPR,Upper-middle income
+NZL,New Zealand,WPR,High income
+PNG,Papua New Guinea,WPR,Lower-middle income
+PHL,Philippines,WPR,Lower-middle income
+KOR,South Korea,WPR,High income
+SGP,Singapore,WPR,High income
+SLB,Solomon Islands,WPR,Lower-middle income
+VNM,Viet Nam,WPR,Lower-middle income
+WSM,Samoa,WPR,Lower-middle income
+TON,Tonga,WPR,Upper-middle income
+VUT,Vanuatu,WPR,High income

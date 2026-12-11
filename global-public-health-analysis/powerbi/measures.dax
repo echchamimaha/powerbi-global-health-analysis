@@ -1,0 +1,63 @@
+// ===== Global Public Health Analysis — Mesures DAX =====
+// Table de mesures : créer une table vide "_Measures" (Saisir des données) puis coller ces mesures.
+
+Avg Life Expectancy = AVERAGE ( fact_health_indicators[LifeExpectancy] )
+Avg Health Spend per Capita = AVERAGE ( fact_health_indicators[HealthSpend_PerCapita_USD] )
+Avg Health Spend % GDP = AVERAGE ( fact_health_indicators[HealthSpend_PctGDP] )
+Avg Under5 Mortality = AVERAGE ( fact_health_indicators[UnderFiveMortality_per1000] )
+Avg Adult Mortality = AVERAGE ( fact_health_indicators[AdultMortality_per1000] )
+Avg DTP3 Coverage = AVERAGE ( fact_health_indicators[DTP3_Coverage_Pct] )
+Avg Measles Coverage = AVERAGE ( fact_health_indicators[Measles_Coverage_Pct] )
+Nb Countries = DISTINCTCOUNT ( fact_health_indicators[CountryCode] )
+
+// --- Dernière année de la sélection (pour cartes KPI) ---
+Selected End Year = MAX ( dim_year[Year] )
+Selected Start Year = MIN ( dim_year[Year] )
+
+Life Expectancy (End Year) =
+CALCULATE ( [Avg Life Expectancy], dim_year[Year] = [Selected End Year] )
+
+Life Expectancy (Start Year) =
+CALCULATE ( [Avg Life Expectancy], dim_year[Year] = [Selected Start Year] )
+
+Life Expectancy Gain = [Life Expectancy (End Year)] - [Life Expectancy (Start Year)]
+
+Under5 Mortality (End Year) =
+CALCULATE ( [Avg Under5 Mortality], dim_year[Year] = [Selected End Year] )
+
+Under5 Mortality Change % =
+VAR s = CALCULATE ( [Avg Under5 Mortality], dim_year[Year] = [Selected Start Year] )
+RETURN DIVIDE ( [Under5 Mortality (End Year)] - s, s )
+
+// --- Comparaisons ---
+Global Avg Life Expectancy =
+CALCULATE ( [Avg Life Expectancy], ALL ( dim_country ) )
+
+Gap vs Global (years) = [Avg Life Expectancy] - [Global Avg Life Expectancy]
+
+YoY Life Expectancy =
+VAR prev = CALCULATE ( [Avg Life Expectancy], dim_year[Year] = MAX ( dim_year[Year] ) - 1 )
+RETURN [Avg Life Expectancy] - prev
+
+// --- Efficience : années de vie par log(USD) dépensé ---
+Spending Efficiency =
+DIVIDE ( [Avg Life Expectancy], LOG10 ( [Avg Health Spend per Capita] ) )
+
+// --- Classement ---
+Country Rank (Life Exp.) =
+RANKX ( ALLSELECTED ( dim_country[Country] ), [Avg Life Expectancy], , DESC, DENSE )
+
+// --- Couverture vaccinale : seuil OMS 90 % ---
+Countries ≥ 90% DTP3 =
+CALCULATE (
+    DISTINCTCOUNT ( fact_health_indicators[CountryCode] ),
+    FILTER ( fact_health_indicators, fact_health_indicators[DTP3_Coverage_Pct] >= 90 )
+)
+% Countries ≥ 90% DTP3 = DIVIDE ( [Countries ≥ 90% DTP3], [Nb Countries] )
+
+// --- Titres dynamiques ---
+Title Period = "Période : " & [Selected Start Year] & " – " & [Selected End Year]
+Title Region = "Région : " & IF ( ISFILTERED ( dim_country[WHO_Region] ), SELECTEDVALUE ( dim_country[WHO_Region], "Multiple" ), "Toutes" )
+
+// --- Couleur conditionnelle (format > couleur > valeur de champ) ---
+Color Life Exp = IF ( [Life Expectancy Gain] >= 0, "#3BA776", "#D64550" )
