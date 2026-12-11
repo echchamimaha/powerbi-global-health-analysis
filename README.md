@@ -12,7 +12,7 @@
 ![Période](https://img.shields.io/badge/période-2000--2022-0F6E8C)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
-![Aperçu du dashboard](docs/screenshots/dashboard_overview.png)
+
 
 </div>
 
